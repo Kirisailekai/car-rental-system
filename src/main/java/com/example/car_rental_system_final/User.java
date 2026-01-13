@@ -106,7 +106,4 @@ public class User {
     public void setUser_licenseNumber(String user_licenseNumber) {
         this.user_licenseNumber = user_licenseNumber;
     }
-
-
-
 }

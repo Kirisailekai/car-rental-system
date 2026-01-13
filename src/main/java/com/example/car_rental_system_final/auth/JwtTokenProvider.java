@@ -9,8 +9,8 @@ import java.util.Map;
 
 public class JwtTokenProvider {
     private static final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
-    private static final long ACCESS_TOKEN_VALIDITY = 15 * 60 * 1000; // 15 minutes
-    private static final long REFRESH_TOKEN_VALIDITY = 7 * 24 * 60 * 60 * 1000; // 7 days
+    private static final long ACCESS_TOKEN_VALIDITY = 15 * 60 * 1000;
+    private static final long REFRESH_TOKEN_VALIDITY = 7 * 24 * 60 * 60 * 1000;
 
     public static String generateAccessToken(String email, String userId) {
         Map<String, Object> claims = new HashMap<>();

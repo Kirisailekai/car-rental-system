@@ -121,7 +121,6 @@ public class Sign_up_Controller {
             user.setUser_passportNumber(Passport.getText());
             user.setUser_birthday(Date.valueOf(BirthdayPick.getValue()));
 
-            // Set the categories based on checkboxes
             String category = "";
             if (A.isSelected()) category += "A ";
             if (A1.isSelected()) category += "A1 ";
@@ -141,7 +140,6 @@ public class Sign_up_Controller {
 
             int userId = UserDB.createUser(user);
             if (userId != -1) {
-                // Успешная регистрация
                 navigateToSignIn();
             } else {
                 CautionLabel.setText("Ошибка при регистрации");
@@ -162,18 +160,16 @@ public class Sign_up_Controller {
     @FXML
     private void onClickLinkSignIn() {
         try {
-            // Load the FXML file for the sign-in page
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Sign_in.fxml"));
             Parent signInPage = fxmlLoader.load();
 
             Sign_in_Controller signInController = fxmlLoader.getController();
             signInController.setPrimaryStage(primaryStage);
 
-            // Set the sign-in page as the root of the existing scene
             primaryStage.getScene().setRoot(signInPage);
             primaryStage.setTitle("Sign In Page");
         } catch (IOException e) {
-            e.printStackTrace(); // Handle the exception appropriately
+            e.printStackTrace();
         }
     }
     private void navigateToSignUp() {
@@ -189,18 +185,16 @@ public class Sign_up_Controller {
 
     private void navigateToMainPage(){
         try {
-            // Load the FXML file for the sign-in page
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Main_Page.fxml"));
             Parent mainPage = fxmlLoader.load();
 
             MainPageController mainPageController = fxmlLoader.getController();
             mainPageController.setPrimaryStage(primaryStage);
 
-            // Set the sign-up page as the root of the existing scene
             primaryStage.getScene().setRoot(mainPage);
             primaryStage.setTitle("Main page");
         } catch (IOException e) {
-            e.printStackTrace(); // Handle the exception appropriately
+            e.printStackTrace();
         }
     }
 

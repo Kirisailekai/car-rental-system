@@ -31,7 +31,6 @@ import javafx.util.Duration;
 public class MainPageController {
     private Stage primaryStage;
 
-    // Set the primary stage
     public void setPrimaryStage(Stage primaryStage) {
         this.primaryStage = primaryStage;
     }
@@ -121,7 +120,6 @@ public class MainPageController {
         PriceSlider.setMin(100);
         PriceSlider.setMax(400);
 
-        // Set the initial value to the maximum
         PriceSlider.setValue(PriceSlider.getMax());
 
         PriceSlider.valueProperty().addListener(new ChangeListener<Number>() {
@@ -138,12 +136,9 @@ public class MainPageController {
         carDB = new CarDB();
         fetchCarsFromDatabase();
 
-        // Automatically select the first item in the tableView
         tableView.getSelectionModel().selectFirst();
-        // Show information for the selected car
         selectCarInTable();
     }
-
 
     @FXML
     public void onClickLogoutButton(){
@@ -189,7 +184,7 @@ public class MainPageController {
 
     private void filterCars(){
         int check = 0;
-        filterText = "where 1=1 "; // Start with a true condition
+        filterText = "where 1=1 ";
 
         if (TypeCoupe.isSelected() || TypeHatchback.isSelected() || TypeMPV.isSelected() || TypeSedan.isSelected() || TypeSport.isSelected() || TypeSUV.isSelected()) {
             filterText += "and type in (";
@@ -224,7 +219,6 @@ public class MainPageController {
                 check++;
             }
 
-            // Remove the trailing comma if there are selected types
             if (check > 0) {
                 filterText = filterText.substring(0, filterText.length() - 1);
             }
@@ -256,7 +250,6 @@ public class MainPageController {
                 check++;
             }
 
-            // Remove the trailing comma if there are selected capacities
             if (check > 0) {
                 filterText = filterText.substring(0, filterText.length() - 1);
             }
@@ -267,7 +260,6 @@ public class MainPageController {
         double maxPrice = PriceSlider.getValue();
         filterText += "and price_per_day <= " + maxPrice + " ";
 
-        // Fetch filtered cars from the database and populate the TableView
         fetchFilteredCarsFromDatabase();
     }
 
@@ -301,7 +293,7 @@ public class MainPageController {
             if (ReservationDB.hasReservation()){
                 historyReservation.setVisible(false);
                 List<Reservation> reservationsList = ReservationDB.getReservationsByUserAndCar();
-                Reservation[] reservations = reservationsList.toArray(new Reservation[0]); // Преобразуем List в массив
+                Reservation[] reservations = reservationsList.toArray(new Reservation[0]);
 
                 ObservableList<Reservation> observableReservations = FXCollections.observableArrayList(reservations);
                 reservationListView.setItems(observableReservations);
@@ -313,31 +305,23 @@ public class MainPageController {
 
     private void openRentPage() {
         try {
-            // Check if the rentPageStage is already open
             if (rentPageStage != null && rentPageStage.isShowing()) {
-                // Close the existing rentPageStage
                 rentPageStage.close();
             }
 
-            // Load the new FXML file
             FXMLLoader loader = new FXMLLoader(getClass().getResource("Rent_page.fxml"));
             Parent root = loader.load();
 
-            // Create a new stage
             rentPageStage = new Stage();
 
-            // Set the scene with the new FXML content
             Scene scene = new Scene(root);
             rentPageStage.setScene(scene);
 
-            // Set the controller for the new FXML file
             RentPageController rentPageController = loader.getController();
 
-            // Set the new stage as a modal to block interactions with the main stage
             rentPageStage.initModality(Modality.WINDOW_MODAL);
             rentPageStage.initOwner(tableView.getScene().getWindow());  // Use tableView's scene as owner
 
-            // Show the new stage without closing the old one
             rentPageStage.show();
         } catch (Exception e) {
             e.printStackTrace();
@@ -345,22 +329,19 @@ public class MainPageController {
     }
     public void navigateToSignIn(){
         try {
-            // Load the FXML file for the sign-in page
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Sign_in.fxml"));
             Parent signInPage = fxmlLoader.load();
 
             Sign_in_Controller signInController = fxmlLoader.getController();
             signInController.setPrimaryStage(primaryStage);
 
-            // Set the sign-in page as the root of the existing scene
             primaryStage.getScene().setRoot(signInPage);
             primaryStage.setTitle("Sign In Page");
         } catch (IOException e) {
-            e.printStackTrace(); // Handle the exception appropriately
+            e.printStackTrace();
         }
     }
     public static void addZoomOnHover(ImageView imageView) {
-        // Set up a ScaleTransition for zoom effect
         ScaleTransition scaleIn = new ScaleTransition(Duration.millis(200), imageView);
         scaleIn.setToX(1.1);
         scaleIn.setToY(1.1);
@@ -369,25 +350,19 @@ public class MainPageController {
         scaleOut.setToX(1.0);
         scaleOut.setToY(1.0);
 
-        // Set up PauseTransition for a short delay before zoom-out
         PauseTransition pause = new PauseTransition(Duration.millis(200));
 
-        // Set up event handlers for hover
         imageView.setOnMouseEntered(event -> {
-            // Play the scale-in transition on hover
             scaleIn.playFromStart();
         });
 
         imageView.setOnMouseExited(event -> {
-            // Stop and reset scale-in transition if running
             scaleIn.stop();
             scaleIn.setToX(1.1);
             scaleIn.setToY(1.1);
 
-            // Set play rate to reverse the scale-out transition
             scaleOut.setRate(-1);
 
-            // Set up a sequential transition for delay and scale-out
             scaleOut.setOnFinished(e -> scaleOut.setRate(1));
             pause.setOnFinished(e -> scaleOut.playFromStart());
             pause.play();

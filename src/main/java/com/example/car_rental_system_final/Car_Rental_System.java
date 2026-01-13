@@ -20,10 +20,8 @@ public class Car_Rental_System extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Sign_in.fxml"));
         Parent root = fxmlLoader.load();
 
-        // Set the main page as the root of the scene
         Scene scene = new Scene(root, 900, 600);
 
-        // Set the controller and the primary stage for the main page
         Sign_in_Controller controller = fxmlLoader.getController();
         controller.setPrimaryStage(stage);
 
@@ -31,7 +29,6 @@ public class Car_Rental_System extends Application {
         stage.setScene(scene);
         stage.show();
     }
-
 
     public static void main(String[] args) throws SQLException {
         Connection conn = UserDB.getConnection();

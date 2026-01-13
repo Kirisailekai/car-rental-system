@@ -6,10 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ReservationDB {
-    // Обновленные параметры подключения для MySQL
     private static final String JDBC_URL = "jdbc:mysql://localhost:3306/car_rental_system_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String JDBC_USER = "root";  // замените на вашего пользователя MySQL
-    private static final String JDBC_PASSWORD = "mnp300921Kiri";  // замените на ваш пароль MySQL
+    private static final String JDBC_USER = "root";
+    private static final String JDBC_PASSWORD = "mnp300921Kiri";
 
     static {
         try {
@@ -91,7 +90,6 @@ public class ReservationDB {
                 while (rs.next()) {
                     Reservation reservation = new Reservation();
 
-                    // Устанавливаем значения из базы данных в объект Reservation
                     reservation.setPickUpLocation(rs.getString("pickup_location"));
                     reservation.setDropOfLocation(rs.getString("return_location"));
                     reservation.setPickUpDate(rs.getDate("starting_date"));
@@ -106,7 +104,4 @@ public class ReservationDB {
 
         return reservations;
     }
-
-
-
 }

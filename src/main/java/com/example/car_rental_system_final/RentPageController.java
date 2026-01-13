@@ -56,7 +56,6 @@ public class RentPageController {
                 Error.setText("You rented this car successfully!!");
 
                 clearFields();
-                // Close the stage after 3 seconds
                 closeStage();
             } catch (Exception e) {
                 if (Car_Rental_System.getErrorMessage() == null) {
@@ -72,7 +71,6 @@ public class RentPageController {
     }
 
     private boolean areAllFieldsFilled() {
-        // Check if all text fields and date pickers are not empty
         return !PickUpCity.getText().trim().isEmpty() &&
                 !DropOfCity.getText().trim().isEmpty() &&
                 !CardNumber.getText().trim().isEmpty() &&
@@ -84,7 +82,6 @@ public class RentPageController {
     }
 
     private Reservation createReservation() {
-        // Retrieve values from JavaFX components
         String pickUpCity = PickUpCity.getText();
         String dropOfCity = DropOfCity.getText();
         String cardNumber = CardNumber.getText();
@@ -94,38 +91,27 @@ public class RentPageController {
         LocalDate dateDropOf = DateDropOf.getValue();
         LocalDate cardExpirationDate = CardExpirationDate.getValue();
 
-        // Create a Reservation object
         Reservation reservation = new Reservation();
 
-        // Set values to the Reservation object
         reservation.setPickUpLocation(pickUpCity);
         reservation.setDropOfLocation(dropOfCity);
 
-        // Create a Card object and set values
         Card card = new Card();
         card.setCardNumber(cardNumber);
         card.setCardHolder(cardHolder);
         card.setCvc(Integer.parseInt(cvc));
         card.setExpirationDate(java.sql.Date.valueOf(cardExpirationDate));
 
-        // Set the Card object to the Reservation
         reservation.setCard(card);
 
-        // Set the date values
         reservation.setPickUpDate(java.sql.Date.valueOf(datePickUp));
         reservation.setDropOfDate(java.sql.Date.valueOf(dateDropOf));
 
         return reservation;
     }
 
-    // Declare the rentPageStage at the class level
-
-// ...
-
     private void closeStage() {
-        // Check if the rentPageStage is not null and is showing
         if (rentPageStage != null && rentPageStage.isShowing()) {
-            // Close only the rentPageStage, not the entire stage
             rentPageStage.close();
         }
     }

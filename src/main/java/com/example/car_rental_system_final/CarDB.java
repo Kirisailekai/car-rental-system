@@ -6,14 +6,12 @@ import java.util.List;
 
 public class CarDB {
 
-    // Обновленные параметры подключения для MySQL
     private static final String JDBC_URL = "jdbc:mysql://localhost:3306/car_rental_system_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String JDBC_USER = "root";  // замените на вашего пользователя MySQL
-    private static final String JDBC_PASSWORD = "mnp300921Kiri";  // замените на ваш пароль MySQL
+    private static final String JDBC_USER = "root";
+    private static final String JDBC_PASSWORD = "mnp300921Kiri";
 
     public CarDB() {
         try {
-            // Регистрация драйвера MySQL
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
             e.printStackTrace();
@@ -52,7 +50,7 @@ public class CarDB {
 
     public void insertCar(Car car) throws SQLException {
         try (Connection connection = DriverManager.getConnection(JDBC_URL, JDBC_USER, JDBC_PASSWORD)) {
-            String insertCarSql = "INSERT INTO car(type, price_per_day, color, brand, volume, capacity) VALUES (?, ?, ?, ?, ?, ?)"; // MySQL не поддерживает RETURNING
+            String insertCarSql = "INSERT INTO car(type, price_per_day, color, brand, volume, capacity) VALUES (?, ?, ?, ?, ?, ?)";
             try (PreparedStatement insertCarStatement = connection.prepareStatement(insertCarSql, Statement.RETURN_GENERATED_KEYS)) {
                 insertCarStatement.setString(1, car.getType());
                 insertCarStatement.setDouble(2, car.getPricePerDay());

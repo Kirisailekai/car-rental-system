@@ -27,13 +27,11 @@ public class GoogleOAuthDesktop {
     };
 
     public static GoogleIdToken.Payload getIdTokenPayload() throws Exception {
-        // Load client secrets
         GoogleClientSecrets clientSecrets = GoogleClientSecrets.load(
             JacksonFactory.getDefaultInstance(),
             new InputStreamReader(new FileInputStream(CREDENTIALS_FILE_PATH))
         );
 
-        // Build flow and trigger user authorization request
         GoogleAuthorizationCodeFlow flow = new GoogleAuthorizationCodeFlow.Builder(
             new NetHttpTransport(),
             JacksonFactory.getDefaultInstance(),
@@ -43,30 +41,24 @@ public class GoogleOAuthDesktop {
         .setAccessType("offline")
         .build();
 
-        // Create local server receiver
         LocalServerReceiver receiver = new LocalServerReceiver.Builder()
             .setPort(8887)
             .build();
 
-        // Authorize and get credentials
         Credential credential = new AuthorizationCodeInstalledApp(flow, receiver)
             .authorize("user");
 
-        // Get the access token
         String accessToken = credential.getAccessToken();
         if (accessToken == null) {
             throw new Exception("No access token received from Google");
         }
 
-        // Create a payload with the user info
         GoogleIdToken.Payload payload = new GoogleIdToken.Payload();
         
         try {
-            // Create HTTP transport and JSON factory
             HttpTransport httpTransport = new NetHttpTransport();
             JsonFactory jsonFactory = JacksonFactory.getDefaultInstance();
 
-            // Create a request to the userinfo endpoint
             HttpRequest request = httpTransport.createRequestFactory(new HttpRequestInitializer() {
                 @Override
                 public void initialize(HttpRequest request) {
@@ -74,14 +66,11 @@ public class GoogleOAuthDesktop {
                 }
             }).buildGetRequest(new com.google.api.client.http.GenericUrl("https://www.googleapis.com/oauth2/v2/userinfo"));
 
-            // Execute the request
             com.google.api.client.http.HttpResponse response = request.execute();
             String userInfoJson = response.parseAsString();
 
-            // Parse the JSON response
             com.google.gson.JsonObject userInfo = new com.google.gson.JsonParser().parse(userInfoJson).getAsJsonObject();
-            
-            // Extract user information
+
             if (userInfo.has("email")) {
                 payload.setEmail(userInfo.get("email").getAsString());
             }
@@ -92,7 +81,6 @@ public class GoogleOAuthDesktop {
             System.err.println("Error getting user info: " + e.getMessage());
             throw e;
         }
-
         return payload;
     }
 } 

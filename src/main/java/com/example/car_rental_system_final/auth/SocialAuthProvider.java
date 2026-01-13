@@ -8,7 +8,6 @@ import com.example.car_rental_system_final.models.UserInfo;
 public class SocialAuthProvider {
     public static UserInfo verifyGoogleToken(String accessToken) {
         try {
-            // Get user information from Google OAuth
             Payload payload = GoogleOAuthDesktop.getIdTokenPayload();
             
             if (payload == null) {
@@ -25,19 +24,16 @@ public class SocialAuthProvider {
             }
             
             System.out.println("Successfully retrieved user info from Google: " + email);
-            
-            // Check if user exists in database
+
             User user = UserDB.getUserByEmail(email);
             
             if (user == null) {
-                // Create new user if doesn't exist
                 user = new User();
                 user.setUser_email(email);
                 user.setUser_name(name);
-                user.setUser_password(""); // Empty password for social authentication
+                user.setUser_password("");
                 UserDB.addUser(user);
-                
-                // Get the newly created user to ensure we have the correct ID
+
                 user = UserDB.getUserByEmail(email);
                 if (user == null) {
                     System.err.println("Failed to create new user in database");
@@ -47,13 +43,11 @@ public class SocialAuthProvider {
             } else {
                 System.out.println("Found existing user in database: " + email);
             }
-            
-            // Store the refresh token
+
             if (accessToken != null && !accessToken.isEmpty()) {
                 UserDB.storeRefreshToken(String.valueOf(user.getUser_id()), accessToken);
             }
-            
-            // Create and return UserInfo
+
             return new UserInfo(String.valueOf(user.getUser_id()), user.getUser_email(), user.getUser_name());
             
         } catch (Exception e) {

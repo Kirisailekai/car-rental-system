@@ -1,12 +1,11 @@
 package com.example.car_rental_system_final;
 
 public class UserInfo {
-    private static UserInfo instance; // Singleton pattern
+    private static UserInfo instance;
     private String userName;
     private int userId;
 
     private UserInfo() {
-        // Private constructor to enforce singleton pattern
     }
     public static UserInfo getInstance() {
         if (instance == null) {

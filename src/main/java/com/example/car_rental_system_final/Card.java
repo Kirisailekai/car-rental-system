@@ -8,7 +8,6 @@ public class Card {
     private Date expirationDate;
     private int cvc;
 
-
     public String getCardNumber() {
         return cardNumber;
     }

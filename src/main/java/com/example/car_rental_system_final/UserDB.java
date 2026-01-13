@@ -4,18 +4,16 @@ import com.example.car_rental_system_final.models.User;
 import java.sql.*;
 
 public class UserDB {
-    // Обновленные параметры подключения для MySQL
     private static final String JDBC_URL = "jdbc:mysql://localhost:3306/car_rental_system_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
-    private static final String JDBC_USER = "root";  // замените на вашего пользователя MySQL
-    private static final String JDBC_PASSWORD = "mnp300921Kiri";  // замените на ваш пароль MySQL
+    private static final String JDBC_USER = "root";
+    private static final String JDBC_PASSWORD = "mnp300921Kiri";
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(JDBC_URL, JDBC_USER, JDBC_PASSWORD);
     }
 
     public static int createUser(User user) {
-        //String checkUserSQL = "SELECT COUNT(*) FROM `user` WHERE email = ? OR phone = ?";
-        String insertUserSQL = "INSERT INTO `user` (name, surname, email, phone, address, password, birthday) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String insertUserSQL = "INSERT INTO `users` (name, surname, email, phone, address, password, birthday) VALUES (?, ?, ?, ?, ?, ?, ?)";
         int userId = -1;
 
         try (Connection conn = getConnection();
@@ -40,9 +38,8 @@ public class UserDB {
         return userId;
     }
 
-
     public static boolean isUserExist(User user) {
-        String checkUserSQL = "SELECT COUNT(*) FROM `user` WHERE email = ? OR phone = ?";
+        String checkUserSQL = "SELECT COUNT(*) FROM `users` WHERE email = ? OR phone = ?";
         boolean userExists = false;
 
         try (Connection conn = getConnection();
@@ -53,7 +50,7 @@ public class UserDB {
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
                     int count = rs.getInt(1);
-                    userExists = count > 0; // If count is more than 0, user exists
+                    userExists = count > 0;
                 }
             }
         } catch (SQLException e) {
@@ -63,7 +60,7 @@ public class UserDB {
     }
 
     public static boolean isAdminExist(User user) {
-        String checkAdminSQL = "SELECT COUNT(*) FROM administrator WHERE email = ? OR phone = ?";
+        String checkAdminSQL = "SELECT COUNT(*) FROM administrators WHERE email = ? OR phone = ?";
         boolean adminExists = false;
 
         try (Connection conn = getConnection();
@@ -74,7 +71,7 @@ public class UserDB {
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
                     int count = rs.getInt(1);
-                    adminExists = count > 0; // If count is more than 0, admin exists
+                    adminExists = count > 0;
                 }
             }
         } catch (SQLException e) {
@@ -84,7 +81,7 @@ public class UserDB {
     }
 
     public static User getAdminInfo(User user) {
-        String selectAdminSQL = "SELECT * FROM administrator WHERE email = ? OR phone = ?";
+        String selectAdminSQL = "SELECT * FROM administrators WHERE email = ? OR phone = ?";
         User admin = null;
 
         try (Connection conn = getConnection();
@@ -103,7 +100,6 @@ public class UserDB {
                     admin.setUser_address(rs.getString("address"));
                     admin.setUser_password(rs.getString("password"));
                     admin.setUser_birthday(rs.getDate("birthday"));
-                    // Add any other fields as necessary
                 }
             }
         } catch (SQLException e) {
@@ -113,7 +109,7 @@ public class UserDB {
     }
 
     public static User getUserInfo(User user) {
-        String selectUserSQL = "SELECT * FROM `user` WHERE email = ? OR phone = ?";
+        String selectUserSQL = "SELECT * FROM `users` WHERE email = ? OR phone = ?";
         User foundUser = null;
 
         try (Connection conn = getConnection();
@@ -132,7 +128,6 @@ public class UserDB {
                     foundUser.setUser_address(rs.getString("address"));
                     foundUser.setUser_password(rs.getString("password"));
                     foundUser.setUser_birthday(rs.getDate("birthday"));
-                    // Add any other fields as necessary
                 }
             }
         } catch (SQLException e) {
@@ -146,7 +141,6 @@ public class UserDB {
         try (Connection conn = getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, userId);
-            // Truncate token if it's too long (max 255 characters)
             String truncatedToken = refreshToken.length() > 255 ? refreshToken.substring(0, 255) : refreshToken;
             pstmt.setString(2, truncatedToken);
             pstmt.executeUpdate();
@@ -251,5 +245,4 @@ public class UserDB {
             e.printStackTrace();
         }
     }
-
 }
